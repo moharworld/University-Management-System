@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Client Queries - Intelgic Owner Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+</head>
+<body>
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+
+            <!-- Sidebar -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="{{ url_for('owner_dashboard') }}" class="app-brand-link">
+                        <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                    </a>
+                </div>
+                <ul class="menu-inner py-1">
+                    <li class="menu-item">
+                        <a href="{{ url_for('owner_dashboard') }}" class="menu-link">
+                            <i class="bx bxs-dashboard"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('approved_universities_list') }}" class="menu-link">
+                            <i class="bx bx-check-circle"></i> Approved Universities
+                        </a>
+                    </li>
+                    <!-- ✅ ACTIVE: Client Queries -->
+                    <li class="menu-item active">
+                        <a href="{{ url_for('owner_queries') }}" class="menu-link">
+                            <i class="bx bx-message-dots"></i> Client Queries
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('owner_logout') }}" class="menu-link">
+                            <i class="bx bx-power-off"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Layout Page -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme">
+                    <div class="navbar-nav-right d-flex align-items-center">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        <img src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        <img src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">System Owner</span>
+                                                    <small class="text-muted">{{ owner.username }}</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ url_for('owner_logout') }}">
+                                            <i class="bx bx-power-off me-2"></i> Log Out
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Content -->
+                <div class="content-wrapper">
+                    <div class="container-xxl flex-grow-1 container-p-y">
+
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">📬 Client Queries</h5>
+                                <span class="badge bg-info">{{ client_queries|length }}</span>
+                            </div>
+                            <div class="card-body">
+                                {% if client_queries %}
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                    <th>Phone</th>
+                                                    <th>Location</th>
+                                                    <th>Submitted</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for q in client_queries %}
+                                                <tr>
+                                                    <td>{{ q.name }}</td>
+                                                    <td><a href="mailto:{{ q.email }}">{{ q.email }}</a></td>
+                                                    <td>{{ q.phone }}</td>
+                                                    <td>{{ q.state }}, {{ q.country }}</td>
+                                                    <td>{{ q.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <div class="text-center py-5">
+                                        <i class="bx bx-message-alt-x display-4 text-muted mb-3"></i>
+                                        <p class="text-muted">No client queries received yet.</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+</body>
+</html>

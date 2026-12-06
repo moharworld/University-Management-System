@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- beautify ignore:start -->
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="{{ url_for('static', filename='assets/') }}" data-template="vertical-menu-template">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Intelgic - Add Student</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='assets/m-select/css/example-styles.css') }}">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.4/css/dataTables.bootstrap5.css" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/libs/typeahead-js/typeahead.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/pages/app-calendar.css') }}" />
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+
+    <!-- Helpers -->
+    <script src="{{ url_for('static', filename='assets/vendor/js/helpers.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/js/config.js') }}"></script>
+</head>
+
+<body>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Menu -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="{{ url_for('college_dashboard') }}" class="app-brand-link">
+                        <span class="app-brand-logo demo">
+                            <h4 class="mb-1 f_600 logo_text">
+                                <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                            </h4>
+                        </span>
+                    </a>
+                    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+                        <i class="bx bx-chevron-left bx-sm align-middle"></i>
+                    </a>
+                </div>
+                <div class="menu-inner-shadow"></div>
+                <ul class="menu-inner py-1">
+                    <li class="menu-item">
+                        <a href="{{ url_for('college_dashboard') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bxs-dashboard"></i>
+                            <div>Dashboard</div>
+                        </a>
+                    </li>
+                    <li class="menu-item active">
+                        <a href="{{ url_for('add_student') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-plus"></i>
+                            <div>Add Student</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('students_list') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-list-ul"></i>
+                            <div>Student List</div>
+                        </a>
+                    </li>
+                    <li class="menu-header small text-uppercase mt-5">
+                        <span class="menu-header-text">Account</span>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('college_logout') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-power-off"></i>
+                            <div>Log Out</div>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!-- / Menu -->
+
+            <!-- Layout container -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+                    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+                        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                            <i class="bx bx-menu bx-sm"></i>
+                        </a>
+                    </div>
+                    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+                        <div class="navbar-nav align-items-center">
+                            <div class="nav-item d-flex align-items-center">
+                                <i class="bx bx-search fs-4 lh-0"></i>
+                                <input type="text" class="form-control border-0 shadow-none" placeholder="Search students..." aria-label="Search..." />
+                            </div>
+                        </div>
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        {% if current_user.logo %}
+                                            <img src="{{ url_for('static', filename='uploads/college/logos/' + current_user.logo) }}" alt="{{ current_user.name }} Logo" class="w-px-40 h-auto rounded-circle" />
+                                        {% else %}
+                                            <img src="{{ url_for('static', filename='assets/img/avatars/1.png') }}" alt="Default Avatar" class="w-px-40 h-auto rounded-circle" />
+                                        {% endif %}
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        {% if current_user.logo %}
+                                                            <img src="{{ url_for('static', filename='uploads/college/logos/' + current_user.logo) }}" alt="{{ current_user.name }} Logo" class="w-px-40 h-auto rounded-circle" />
+                                                        {% else %}
+                                                            <img src="{{ url_for('static', filename='assets/img/avatars/1.png') }}" alt="Default Avatar" class="w-px-40 h-auto rounded-circle" />
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">{{ current_user.name }}</span>
+                                                    <small class="text-muted">College Admin</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ url_for('college_logout') }}">
+                                            <i class="bx bx-power-off me-2"></i>
+                                            <span class="align-middle">Log Out</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <!-- / Navbar -->
+
+                <!-- Content wrapper -->
+                <div class="content-wrapper">
+                    <div class="container-xxl flex-grow-1 container-p-y">
+                        <div class="d-flex justify-content-between pb-3">
+                            <h4 class="fw-bold">Add Student</h4>
+                        </div>
+
+                        <div class="card p-5">
+                            <div class="offcanvas-header">
+                                <h5 id="offcanvasRightLabel">Add New Student</h5>
+                            </div>
+                            <div class="offcanvas-body">
+                                <!-- Flash Messages -->
+                                {% with messages = get_flashed_messages(with_categories=true) %}
+                                    {% if messages %}
+                                        {% for category, message in messages %}
+                                            <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                                                {{ message }}
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                            </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                {% endwith %}
+
+                                <form method="POST" action="{{ url_for('add_student') }}" enctype="multipart/form-data">
+                                    <!-- Section 1: Student General Information -->
+                                    <h5 class="mb-4 pb-2 border-bottom">Student General Information</h5>
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="student_name" class="form-label">Student Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="student_name" name="student_name" placeholder="Enter full name" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="father_name" class="form-label">Father's Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="father_name" name="father_name" placeholder="Enter father's name" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="mother_name" class="form-label">Mother's Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="mother_name" name="mother_name" placeholder="Enter mother's name" required>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" name="email" placeholder="student@college.edu">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 234 567 8900">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="dob" class="form-label">Date of Birth</label>
+                                            <input type="date" class="form-control" id="dob" name="dob">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="gender" class="form-label">Gender</label>
+                                            <select class="form-select" id="gender" name="gender">
+                                                <option value="">Select Gender</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="nationality" class="form-label">Nationality</label>
+                                            <input type="text" class="form-control" id="nationality" name="nationality" placeholder="e.g. Indian">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="religion" class="form-label">Religion</label>
+                                            <input type="text" class="form-control" id="religion" name="religion" placeholder="e.g. Hinduism">
+                                        </div>
+                                        <div class="col-md-8 mb-3">
+                                            <label for="address" class="form-label">Address</label>
+                                            <textarea class="form-control" id="address" name="address" rows="2" placeholder="Street, City"></textarea>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="state" class="form-label">State</label>
+                                            <input type="text" class="form-control" id="state" name="state" placeholder="e.g. Maharashtra">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="pincode" class="form-label">Pin Code</label>
+                                            <input type="text" class="form-control" id="pincode" name="pincode" placeholder="e.g. 400001">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="photo" class="form-label">Student Photo</label>
+                                            <input type="file" class="form-control" id="photo" name="photo" accept=".png,.jpg,.jpeg,.gif,.webp">
+                                            <small class="form-text text-muted">Recommended: jpeg, square ratio.</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section: Admission Details -->
+                                    <h5 class="mb-4 pb-2 mt-5 border-bottom">Admission Details</h5>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="college_name" class="form-label">College Name</label>
+                                            <input type="text" class="form-control" id="college_name" value="{{ current_user.name }}" readonly>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="college_code" class="form-label">College Code</label>
+                                            <input type="text" class="form-control" id="college_code" value="{{ current_user.code }}" readonly>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="course_name" class="form-label">Course Name <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="course_name" name="course_name" placeholder="e.g. B.Tech in CSE" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="entrance_exam" class="form-label">Name of Entrance Exam</label>
+                                            <input type="text" class="form-control" id="entrance_exam" name="entrance_exam" placeholder="e.g. JEE Main, JELET">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="exam_rank" class="form-label">Exam Rank</label>
+                                            <input type="text" class="form-control" id="exam_rank" name="exam_rank" placeholder="e.g. 12345 or AIR 12345">
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 2: Education Qualification -->
+                                    <h5 class="mb-4 pb-2 mt-5 border-bottom">Education Qualification</h5>
+                                    <div class="row">
+                                        <div class="col-md-12 mb-4">
+                                            <h6>Class 10th Details</h6>
+                                            <div class="row">
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class10_board" class="form-label">Board Name <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="class10_board" name="class10_board" placeholder="e.g. CBSE" required>
+                                                </div>
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class10_roll" class="form-label">Roll Number <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="class10_roll" name="class10_roll" placeholder="e.g. 123456" required>
+                                                </div>
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class10_percentage" class="form-label">Percentage (%) <span class="text-danger">*</span></label>
+                                                    <input type="number" step="0.01" class="form-control" id="class10_percentage" name="class10_percentage" placeholder="e.g. 85.5" required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12 mb-4">
+                                            <h6>Class 12th / Diploma Details</h6>
+                                            <div class="row">
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class12_board" class="form-label">Board/Council Name <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="class12_board" name="class12_board" placeholder="e.g. Maharashtra Board" required>
+                                                </div>
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class12_roll" class="form-label">Roll Number <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="class12_roll" name="class12_roll" placeholder="e.g. 789012" required>
+                                                </div>
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="class12_percentage" class="form-label">Percentage (%) <span class="text-danger">*</span></label>
+                                                    <input type="number" step="0.01" class="form-control" id="class12_percentage" name="class12_percentage" placeholder="e.g. 78.25" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Section 3: Document Upload -->
+                                    <h5 class="mb-4 pb-2 mt-5 border-bottom">Document Upload</h5>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="college_id" class="form-label">College Student ID Card <span class="text-danger">*</span></label>
+                                            <input type="file" class="form-control" id="college_id" name="college_id" accept=".pdf,.png,.jpg,.jpeg" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="class10_marksheet" class="form-label">10th Marksheet <span class="text-danger">*</span></label>
+                                            <input type="file" class="form-control" id="class10_marksheet" name="class10_marksheet" accept=".pdf,.png,.jpg,.jpeg" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="class10_admit" class="form-label">10th Admit Card</label>
+                                            <input type="file" class="form-control" id="class10_admit" name="class10_admit" accept=".pdf,.png,.jpg,.jpeg">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="class12_marksheet" class="form-label">12th/Diploma Marksheet <span class="text-danger">*</span></label>
+                                            <input type="file" class="form-control" id="class12_marksheet" name="class12_marksheet" accept=".pdf,.png,.jpg,.jpeg" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="class12_admit" class="form-label">12th/Diploma Admit/Registration Card</label>
+                                            <input type="file" class="form-control" id="class12_admit" name="class12_admit" accept=".pdf,.png,.jpg,.jpeg">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="rank_card" class="form-label">Entrance Exam Rank Card / Scorecard</label>
+                                            <input type="file" class="form-control" id="rank_card" name="rank_card" accept=".pdf,.png,.jpg,.jpeg">
+                                            <small class="form-text text-muted">e.g., JEE Main, JELET, WBJEE rank card</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit Buttons -->
+                                    <div class="d-flex justify-content-end mt-4">
+                                        <a href="{{ url_for('students_list') }}" class="btn btn-secondary me-2">Cancel</a>
+                                        <button type="submit" class="btn btn-info">Add Student</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-backdrop fade"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-overlay layout-menu-toggle"></div>
+        <div class="drag-target"></div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/hammer/hammer.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/i18n/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/typeahead-js/typeahead.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/menu.js') }}"></script>
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.js-example-basic-multiple').select2();
+        });
+    </script>
+    <style>
+        .select2-container { width: 100% !important; }
+    </style>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/2.1.4/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.1.4/js/dataTables.bootstrap5.js"></script>
+    <script>
+        new DataTable('#example');
+    </script>
+</body>
+</html>

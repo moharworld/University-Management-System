@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-navbar-fixed" dir="ltr" data-theme="theme-default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>University Management System- Intelgic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.4/css/dataTables.bootstrap5.css" />
+
+    <style>
+        body {
+            background: #f9f9fb;
+        }
+        .hero-section {
+            /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-cta {
+            background: #fff;
+            color: #667eea;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-cta:hover {
+            background: transparent;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+        .highlight-card {
+            border-left: 5px solid #667eea;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .highlight-card .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .table-card {
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .table thead th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        footer {
+            background: #212529;
+            color: #ddd;
+            padding: 3rem 1rem 2rem;
+            margin-top: 4rem;
+            border-top: 5px solid #667eea;
+        }
+        footer .footer-title {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+        
+        .layout-navbar {
+            will-change: transform;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+
+        .layout-navbar.navbar-hidden {
+            transform: translateY(-100%);
+        }
+
+        .layout-navbar.navbar-visible {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Disable on mobile for better UX */
+        @media (max-width: 768px) {
+            .layout-navbar {
+                transform: translateY(0) !important;
+                transition: none !important;
+                background-color: #fff !important;
+                backdrop-filter: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <nav class="layout-navbar navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+        <div class="container-fluid">
+            <div class="navbar-brand app-brand demo">
+                 <span class="app-brand-logo demo">
+                    <img width="100" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                </span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('notices') }}">Notice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Welcome to University Management System</h1>
+            <p>Streamlining education through intelligent, secure, and unified digital solutions for students, faculty, and administrators worldwide.</p>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <h2 class="section-title fw-bold text-center mb-4">Quick Links</h2>
+        <div class="row g-4 justify-content-center">
+            <!-- About -->
+            <div class="col-md-3">
+                <div class="highlight-card p-4 text-center h-100">
+                    <div class="avatar mx-auto mb-3" style="background: linear-gradient(45deg, #ff6b6b, #ee5a24); width: 60px; height: 60px;">
+                        <i class="bx bx-info-circle fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">About</h5>
+                    <p class="text-muted small">Learn about our mission and vision</p>
+                    <a href="{{ url_for('about') }}" class="btn btn-primary w-100 mt-2">Learn More</a>
+                </div>
+            </div>
+
+            <!-- User Portal -->
+            <div class="col-md-3">
+                <div class="highlight-card p-4 text-center h-100">
+                    <div class="avatar mx-auto mb-3" style="background: linear-gradient(45deg, #667eea, #764ba2); width: 60px; height: 60px;">
+                        <i class="bx bx-user-circle fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">User Portal</h5>
+                    <p class="text-muted small">Login or register as admin or student</p>
+                    <a href="{{ url_for('user_portal') }}" class="btn btn-primary w-100 mt-2">Go to Portal</a>
+                </div>
+            </div>
+
+
+            <!-- Notices -->
+            <div class="col-md-3">
+                <div class="highlight-card p-4 text-center h-100">
+                    <div class="avatar mx-auto mb-3" style="background: linear-gradient(45deg, #00d2ff, #3a7bd5); width: 60px; height: 60px;">
+                        <i class="bx bx-bell fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Notices</h5>
+                    <p class="text-muted small">View latest university & college updates</p>
+                    <a href="{{ url_for('notices') }}" class="btn btn-primary w-100 mt-2">View Notices</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">University Management System</h5>
+                    <p>Streamlining education through intelligent, secure, and unified digital solutions for students, faculty, and administrators worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-linkedin"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div>
+                        <a href="{{ url_for('index') }}">Home</a>
+                        <a href="{{ url_for('about') }}">About</a>
+                        <a href="{{ url_for('notices') }}">Notice</a>
+                       <a href="{{ url_for('contact') }}">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <p><i class="bx bx-edit-alt me-2"></i><a href="{{ url_for('contact') }}">Contact Form</a></p>
+                    <p><i class="bx bx-envelope me-2"></i> info@intelgic.com</p>
+                    <p><i class="bx bx-phone me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="bx bx-map me-2"></i> 5ES7-H, 5Th Floor, East Tower, Mani Casadona, Plot no -IIF/04, Action Area -IIF, Newtown, Kolkata-700160</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #444;">
+            <p class="text-center mb-0">© 2025 UMS. All Rights Reserved. | Built with by Intelgic</p>
+        </div>
+    </footer>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/2.1.4/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.1.4/js/dataTables.bootstrap5.js"></script>
+
+    <!-- ✅ Scroll-Aware Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.getElementById('layout-navbar');
+            if (!navbar) return;
+
+            let lastScrollTop = 0;
+            const navbarHeight = navbar.offsetHeight;
+
+            // Set initial state
+            navbar.classList.add('navbar-visible');
+
+            window.addEventListener('scroll', function () {
+                // Disable on mobile
+                if (window.innerWidth <= 768) return;
+
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Scrolling Down → Hide
+                if (scrollTop > lastScrollTop && scrollTop > navbarHeight) {
+                    navbar.classList.add('navbar-hidden');
+                    navbar.classList.remove('navbar-visible');
+                }
+                // Scrolling Up → Show
+                else {
+                    navbar.classList.add('navbar-visible');
+                    navbar.classList.remove('navbar-hidden');
+                }
+
+                // Always show when at top
+                if (scrollTop <= 10) {
+                    navbar.classList.remove('navbar-hidden');
+                    navbar.classList.add('navbar-visible');
+                }
+
+                lastScrollTop = scrollTop;
+            });
+        });
+    </script>
+
+</body>
+</html>

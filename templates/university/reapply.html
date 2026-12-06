@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="{{ url_for('static', filename='assets/') }}" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Intelgic - Re-apply University</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/pages/page-auth.css') }}" />
+</head>
+
+<body>
+  <div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+      <div class="authentication-inner">
+        <div class="card">
+          <div class="card-body">
+            <!-- Logo -->
+            <div class="app-brand justify-content-center mb-4 mt-4">
+              <a href="{{ url_for('index') }}" class="app-brand-link">
+                <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+              </a>
+            </div>
+            <!-- /Logo -->
+
+            <h4 class="mb-2">🔄 Re-apply University Registration</h4>
+            <p class="mb-4">Your previous application was rejected. Please update your information and re-apply.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <div class="alert alert-warning">
+                <h6>⚠️ Previous Rejection Reason:</h6>
+                <p>{{ university.rejection_reason }}</p>
+            </div>
+
+            <form class="mb-3" action="{{ url_for('reapply_university', uni_id=university.id) }}" method="POST">
+                <div class="mb-3">
+                    <label for="university_name" class="form-label">University Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="university_name" name="university_name" value="{{ university.university_name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">University Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ university.email }}" required>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="bx bx-info-circle"></i> 
+                    <strong>Note:</strong> You can update your university information before re-submitting for approval.
+                </div>
+
+                <div class="mb-3 d-flex justify-content-between">
+                    <a href="{{ url_for('university_login') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-warning">📤 Submit Re-application</button>
+                </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+</body>
+</html>

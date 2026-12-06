@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Intelgic Owner Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+</head>
+<body>
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Sidebar -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="{{ url_for('owner_dashboard') }}" class="app-brand-link">
+                        <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                    </a>
+                </div>
+                <ul class="menu-inner py-1">
+                    <li class="menu-item active">
+                        <a href="{{ url_for('owner_dashboard') }}" class="menu-link">
+                            <i class="bx bxs-dashboard"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('approved_universities_list') }}" class="menu-link">
+                            <i class="bx bx-check-circle"></i> Approved Universities
+                        </a>
+                    </li>
+                        <li class="menu-item">
+                            <a href="{{ url_for('owner_queries') }}" class="menu-link">
+                                <i class="bx bx-message-dots"></i> Client Queries
+                            </a>
+                        </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('owner_logout') }}" class="menu-link">
+                            <i class="bx bx-power-off"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Layout Page -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme">
+                    <div class="navbar-nav-right d-flex align-items-center">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        <img src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        <img src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt class="w-px-40 h-auto rounded-circle" />
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">System Owner</span>
+                                                    <small class="text-muted">{{ owner.username }}</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ url_for('owner_logout') }}">
+                                            <i class="bx bx-power-off me-2"></i> Log Out
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Content -->
+                <div class="content-wrapper">
+                    <div class="container-xxl flex-grow-1 container-p-y">
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <!-- ✅ PENDING APPROVAL SECTION (Only items without rejection reason) -->
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Universities Pending Approval</h5>
+                                <!-- Count only pending, not rejected -->
+                                <span class="badge bg-warning">{{ pending_universities | selectattr('rejection_reason', 'undefined') | list | length }}</span>
+                            </div>
+                            <div class="card-body">
+                                {% if pending_universities %}
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>University Name</th>
+                                                    <th>Email</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for uni in pending_universities %}
+                                                    <!-- Only show if there is NO rejection reason -->
+                                                    {% if not uni.rejection_reason %}
+                                                    <tr>
+                                                        <td>{{ uni.university_name }}</td>
+                                                        <td>{{ uni.email }}</td>
+                                                        <td>
+                                                            <span class="badge bg-warning">Pending</span>
+                                                        </td>
+                                                        <td>
+                                                            <a href="{{ url_for('approve_university', uni_id=uni.id) }}" class="btn btn-sm btn-success me-1">Approve</a>
+                                                            <a href="{{ url_for('reject_university', uni_id=uni.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Check if table is empty after filtering -->
+                                    {% if not pending_universities | selectattr('rejection_reason', 'undefined') | list %}
+                                        <div class="text-center py-3">
+                                            <p class="text-muted mb-0">No universities pending approval.</p>
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <div class="text-center py-3">
+                                        <p class="text-muted mb-0">No universities pending approval.</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- ❌ REJECTED UNIVERSITIES SECTION (New Box) -->
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Rejected Universities</h5>
+                                <span class="badge bg-danger">{{ pending_universities | selectattr('rejection_reason') | list | length }}</span>
+                            </div>
+                            <div class="card-body">
+                                {% if pending_universities %}
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>University Name</th>
+                                                    <th>Email</th>
+                                                    <th>Rejection Reason</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for uni in pending_universities %}
+                                                    <!-- Only show if there IS a rejection reason -->
+                                                    {% if uni.rejection_reason %}
+                                                    <tr>
+                                                        <td>{{ uni.university_name }}</td>
+                                                        <td>{{ uni.email }}</td>
+                                                        <td>
+                                                            <span class="text-danger" title="{{ uni.rejection_reason }}">{{ uni.rejection_reason }}</span>
+                                                        </td>
+                                                        <td>
+                                                            <!-- Approve button kept in case you want to reinstate them, Reject button HIDDEN -->
+                                                            <a href="{{ url_for('approve_university', uni_id=uni.id) }}" class="btn btn-sm btn-success me-1">Re-Approve</a>
+                                                            <!-- Reject button removed as requested -->
+                                                        </td>
+                                                    </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                     <!-- Check if table is empty after filtering -->
+                                     {% if not pending_universities | selectattr('rejection_reason') | list %}
+                                        <div class="text-center py-3">
+                                            <p class="text-muted mb-0">No rejected universities.</p>
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <div class="text-center py-3">
+                                        <p class="text-muted mb-0">No rejected universities.</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+</body>
+</html>

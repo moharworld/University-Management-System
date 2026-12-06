@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-navbar-fixed" dir="ltr" data-theme="theme-default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Notices - University Management System</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+
+    <style>
+        body {
+            background: #f9f9fb;
+            padding-top: 80px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .filter-buttons {
+            display: inline-flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .filter-buttons .btn {
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.9rem;
+        }
+        #institution-filter-card {
+            display: none;
+        }
+        footer {
+            background: #212529;
+            color: #ddd;
+            padding: 3rem 1rem 2rem;
+            margin-top: 4rem;
+            border-top: 5px solid #667eea;
+        }
+        footer .footer-title {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+
+        /* Navbar scroll behavior */
+        .layout-navbar {
+            will-change: transform;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+        .layout-navbar.navbar-hidden {
+            transform: translateY(-100%);
+        }
+        .layout-navbar.navbar-visible {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+        }
+        @media (max-width: 768px) {
+            .layout-navbar {
+                transform: translateY(0) !important;
+                background-color: #fff !important;
+                backdrop-filter: none !important;
+            }
+            .hero-section h1 { font-size: 2.2rem; }
+            .hero-section p { font-size: 1rem; }
+            body { padding-top: 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <nav class="layout-navbar navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+        <div class="container-fluid">
+            <div class="navbar-brand app-brand demo">
+                <span class="app-brand-logo demo">
+                    <img width="100" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                </span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'notices' %}active{% endif %}" href="{{ url_for('notices') }}">Notice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Official Notices</h1>
+            <p>Stay updated with the latest announcements from universities and colleges across the network.</p>
+        </div>
+    </section>
+
+    <!-- Notices Content -->
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <div class="filter-buttons">
+                <button class="btn btn-outline-primary active" data-filter="all">All Notices</button>
+                <button class="btn btn-outline-primary" data-filter="university">University</button>
+                <button class="btn btn-outline-success" data-filter="college">College</button>
+            </div>
+
+            <!-- INSTITUTION FILTER CARD (matches your student filter) -->
+            <div class="card mb-4" id="institution-filter-card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label" id="institution-filter-label">Filter by Institution</label>
+                            <select class="form-select" id="institutionFilter">
+                                <option value="">All Institutions</option>
+                                <!-- Populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button class="btn btn-outline-secondary me-2" id="resetFilter">Reset Filter</button>
+                            <small class="text-muted align-self-center">
+                                Showing notices from: <span id="filterStatus">All Institutions</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="notices-container">
+            {% for notice in all_notices %}
+            <div class="col-md-6 col-lg-4 notice-item" 
+                 data-type="{{ notice.notice_type }}" 
+                 data-institution="{{ notice.institution or 'Unknown' }}">
+                <div class="card h-100 border-start border-4 
+                    {% if notice.notice_type == 'university' %}border-primary{% else %}border-success{% endif %}">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">{{ notice.title }}</h5>
+                        <small class="text-muted">{{ notice.created_at.strftime('%d %b %Y') }}</small>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-muted small">
+                            {{ notice.description or 'No description available.' }}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted">
+                                By: {{ notice.created_by }}
+                                {% if notice.institution %}({{ notice.institution }}){% endif %}
+                            </small>
+                            {% if notice.filename %}
+                                <a href="{{ url_for('static', filename='uploads/notices/' + notice.filename) }}" 
+                                   class="btn btn-sm 
+                                   {% if notice.notice_type == 'university' %}btn-outline-primary{% else %}btn-outline-success{% endif %}" 
+                                   download>
+                                    <i class="bx bx-download me-1"></i> PDF
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">No file attached</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <i class="bx bx-bell-off display-3 text-muted mb-3"></i>
+                <p class="text-muted">No notices available at this time.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">University Management System</h5>
+                    <p>Streamlining education through intelligent, secure, and unified digital solutions.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-linkedin"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div>
+                        <a href="{{ url_for('index') }}">Home</a>
+                        <a href="{{ url_for('about') }}">About</a>
+                        <a href="{{ url_for('notices') }}">Notice</a>
+                        <a href="{{ url_for('contact') }}">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <p><i class="bx bx-edit-alt me-2"></i><a href="{{ url_for('contact') }}">Contact Form</a></p>
+                    <p><i class="bx bx-envelope me-2"></i> info@intelgic.com</p>
+                    <p><i class="bx bx-phone me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="bx bx-map me-2"></i> Kolkata, India</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #444;">
+            <p class="text-center mb-0">© 2025 UMS. All Rights Reserved. | Built with by Intelgic</p>
+        </div>
+    </footer>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+
+    <!-- ✅ Safe Data Injection -->
+    <script>
+        const UNIVERSITY_LIST = JSON.parse('{{ (universities | tojson if universities is defined else "[]") | safe }}');
+        const COLLEGE_LIST = JSON.parse('{{ (colleges | tojson if colleges is defined else "[]") | safe }}');
+    </script>
+
+    <!-- ✅ Filter Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterButtons = document.querySelectorAll('.filter-buttons .btn');
+            const filterCard = document.getElementById('institution-filter-card');
+            const institutionFilter = document.getElementById('institutionFilter');
+            const filterStatus = document.getElementById('filterStatus');
+            const resetBtn = document.getElementById('resetFilter');
+            const noticeItems = document.querySelectorAll('.notice-item');
+            const label = document.getElementById('institution-filter-label');
+
+            function populateInstitutions(type) {
+                institutionFilter.innerHTML = '<option value="">All Institutions</option>';
+                let list = type === 'university' ? UNIVERSITY_LIST : COLLEGE_LIST;
+                label.textContent = type === 'university' ? 'Filter by University' : 'Filter by College';
+
+                list.forEach(name => {
+                    if (name && name.trim()) {
+                        const opt = document.createElement('option');
+                        opt.value = name;
+                        opt.textContent = name;
+                        institutionFilter.appendChild(opt);
+                    }
+                });
+            }
+
+            function applyFilters(mainFilter, inst = '') {
+                noticeItems.forEach(item => {
+                    const type = item.dataset.type;
+                    const institution = item.dataset.institution || '';
+
+                    let show = true;
+                    if (mainFilter !== 'all' && type !== mainFilter) show = false;
+                    if (show && mainFilter !== 'all' && inst && institution !== inst) show = false;
+
+                    item.style.display = show ? 'block' : 'none';
+                });
+
+                if (mainFilter === 'all') {
+                    filterStatus.textContent = 'All Institutions';
+                } else if (!inst) {
+                    filterStatus.textContent = mainFilter === 'university' ? 'All Universities' : 'All Colleges';
+                } else {
+                    filterStatus.textContent = inst;
+                }
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.dataset.filter;
+
+                    if (filter === 'university' || filter === 'college') {
+                        filterCard.style.display = 'block';
+                        populateInstitutions(filter);
+                        applyFilters(filter, '');
+                    } else {
+                        filterCard.style.display = 'none';
+                        applyFilters(filter);
+                    }
+                });
+            });
+
+            institutionFilter.addEventListener('change', () => {
+                const activeBtn = document.querySelector('.filter-buttons .btn.active');
+                const mainFilter = activeBtn ? activeBtn.dataset.filter : 'all';
+                applyFilters(mainFilter, institutionFilter.value);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                institutionFilter.value = '';
+                const activeBtn = document.querySelector('.filter-buttons .btn.active');
+                const mainFilter = activeBtn ? activeBtn.dataset.filter : 'all';
+                applyFilters(mainFilter, '');
+            });
+
+            // Initialize
+            document.querySelector('.filter-buttons .btn.active').click();
+        });
+    </script>
+
+    <!-- ✅ Scroll-aware Navbar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('layout-navbar');
+            let lastScroll = 0;
+            navbar.classList.add('navbar-visible');
+
+            window.addEventListener('scroll', () => {
+                const current = window.scrollY;
+                if (window.innerWidth <= 768) return;
+                if (current > lastScroll && current > 100) {
+                    navbar.classList.add('navbar-hidden');
+                    navbar.classList.remove('navbar-visible');
+                } else {
+                    navbar.classList.add('navbar-visible');
+                    navbar.classList.remove('navbar-hidden');
+                }
+                lastScroll = current;
+            });
+        });
+    </script>
+
+</body>
+</html>

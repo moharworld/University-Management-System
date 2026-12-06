@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="{{ url_for('static', filename='assets/') }}" data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Intelgic - Student Login</title>
+  <meta name="description" content="" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" class="template-customizer-theme-css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/pages/page-auth.css') }}" />
+  <script src="{{ url_for('static', filename='assets/vendor/js/helpers.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/config.js') }}"></script>
+</head>
+<body>
+  <div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+      <div class="authentication-inner">
+        <div class="card">
+          <div class="card-body">
+            <div class="app-brand justify-content-center mb-4 mt-4">
+              <a href="{{ url_for('index') }}" class="app-brand-link">
+                <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+              </a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <!-- FIRST-TIME VERIFICATION FORM -->
+            {% if show_first_time_form %}
+              <h4 class="mb-2">First-Time Login 🔑</h4>
+              <p class="mb-4">Verify your identity to set your password.</p>
+              <form class="mb-3" method="POST" action="{{ url_for('student_first_time') }}">
+                <div class="mb-3">
+                  <label class="form-label">Full Name (as registered)</label>
+                  <input type="text" class="form-control" name="full_name" required placeholder="e.g., Rahul Sharma">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Date of Birth</label>
+                  <input type="date" class="form-control" name="dob" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email or Mobile Number</label>
+                  <input type="text" class="form-control" name="email_or_mobile" required placeholder="you@example.com or 9876543210">
+                </div>
+                <button class="btn btn-primary d-grid w-100" type="submit">Verify & Set Password</button>
+              </form>
+              <div class="text-center mt-2">
+                <a href="{{ url_for('student_login') }}" class="text-muted">
+                  ← Back to Login
+                </a>
+              </div>
+            {% else %}
+              <!-- REGULAR LOGIN FORM -->
+              <h4 class="mb-2">Student Login 👋</h4>
+              <p class="mb-4">Sign in with your Roll Number and Password.</p>
+              <form class="mb-3" method="POST" action="{{ url_for('student_login') }}">
+                <div class="mb-3">
+                  <label class="form-label">Roll Number</label>
+                  <input type="text" class="form-control" name="roll_no" required placeholder="Enter roll number" autofocus>
+                </div>
+                <div class="mb-3 form-password-toggle">
+                  <div class="d-flex justify-content-between">
+                    <label class="form-label" for="password">Password</label>
+                    <a href="{{ url_for('student_forgot_password') }}"><small>Forgot Password?</small></a>
+                  </div>
+                  <div class="input-group input-group-merge">
+                    <input type="password" class="form-control" name="password" required placeholder="••••••••">
+                    <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <button class="btn btn-primary d-grid w-100" type="submit">Sign in</button>
+                </div>
+              </form>
+
+              <p class="text-center">
+                <a href="{{ url_for('student_first_time') }}" class="text-primary">
+                  <small>First time? Verify & set your password</small>
+                </a>
+              </p>
+            {% endif %}
+
+            <p class="text-center">
+              <span>Having trouble?</span>
+              <a href="javascript:void(0);">Contact College Admin</a>
+            </p>
+
+            <div class="text-center mt-3">
+              <a href="{{ url_for('index') }}" class="text-muted">
+                <i class="bx bx-home"></i> Back to Home
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/js/menu.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+</body>
+</html>

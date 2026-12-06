@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-navbar-fixed" dir="ltr" data-theme="theme-default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>About Us - University Management System</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/demo.css') }}" />
+
+    <style>
+        body {
+            background: #f9f9fb;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section h1 {
+            font-weight: 700;
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+        .highlight-card {
+            border-left: 5px solid #667eea;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .value-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+        }
+        footer {
+            background: #212529;
+            color: #ddd;
+            padding: 3rem 1rem 2rem;
+            margin-top: 4rem;
+            border-top: 5px solid #667eea;
+        }
+        footer .footer-title {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            color: #fff;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+
+        /* Navbar scroll behavior */
+        .layout-navbar {
+            will-change: transform;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+        .layout-navbar.navbar-hidden {
+            transform: translateY(-100%);
+        }
+        .layout-navbar.navbar-visible {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+        }
+        @media (max-width: 768px) {
+            .layout-navbar {
+                transform: translateY(0) !important;
+                transition: none !important;
+                background-color: #fff !important;
+                backdrop-filter: none !important;
+            }
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <nav class="layout-navbar navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+        <div class="container-fluid">
+            <div class="navbar-brand app-brand demo">
+                <span class="app-brand-logo demo">
+                    <img width="100" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                </span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navLinks">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('notices') }}">Notice</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>About University Management System</h1>
+            <p>Streamlining higher education through intelligent digital transformation</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5 my-5">
+        <!-- What is UMS? -->
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <h2 class="section-title fw-bold">What is UMS?</h2>
+                <p class="lead">
+                    The University Management System (UMS) is a comprehensive, integrated digital platform designed to streamline and enhance the administrative, academic, and operational functions of higher education institutions.
+                </p>
+                <p>
+                    By centralizing data and automating key processes—from student admissions and course registration to faculty management, examination scheduling, grading, and financial operations—UMS empowers universities to operate more efficiently, improve decision-making, and deliver a superior experience for students, faculty, and staff.
+                </p>
+                <p>
+                    Built with scalability, security, and user-friendliness in mind, UMS supports modern educational demands while fostering transparency, collaboration, and innovation across the campus ecosystem.
+                </p>
+            </div>
+            <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                <div class="bg-light p-4 rounded-3 text-center" style="width: 100%; max-width: 400px;">
+                    <i class="bx bx-data display-1 text-primary"></i>
+                    <h5 class="mt-3">Smart Campus Management</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="highlight-card p-4 h-100">
+                    <div class="d-flex align-items-start mb-3">
+                        <div class="me-3">
+                            <i class="bx bx-binoculars fs-2 text-success"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold">Vision</h3>
+                            <p class="mb-0">
+                                To create a seamless, intelligent, and future-ready academic environment where technology empowers every stakeholder—students, educators, and administrators—to achieve excellence, foster innovation, and contribute meaningfully to a knowledge-driven society.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="highlight-card p-4 h-100">
+                    <div class="d-flex align-items-start mb-3">
+                        <div class="me-3">
+                            <i class="bx bx-target-lock fs-2 text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold">Mission</h3>
+                            <p class="mb-0">
+                                To provide a reliable, secure, and user-centric management platform that simplifies university operations, enhances academic quality, promotes data-driven decision-making, and supports the holistic development of the university community—ensuring accessibility, efficiency, and continuous improvement in higher education.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="highlight-card p-4">
+                    <h3 class="fw-bold mb-3">Why Universities Choose UMS</h3>
+                    <p class="mb-0">
+                        Leading institutions around the world rely on our University Management System because it transforms complex academic and administrative workflows into simple, secure, and seamless experiences. Built with input from educators, administrators, and IT professionals, UMS offers a scalable, cloud-ready platform that reduces operational costs, enhances data accuracy, improves student engagement, and ensures compliance with global education standards. By unifying admissions, academics, finance, and communication in one intuitive ecosystem, UMS empowers universities to focus on what matters most: delivering excellence in education and fostering innovation for the future.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="text-center mb-4">
+            <h2 class="section-title fw-bold">Our Core Values</h2>
+            <p class="text-muted">Guiding principles that drive everything we do</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bx bx-shield"></i>
+                    </div>
+                    <h5 class="fw-bold">Security & Reliability</h5>
+                    <p>Enterprise-grade security and 99.9% uptime for critical academic operations.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(45deg, #4facfe, #00f2fe);">
+                        <i class="bx bx-user-check"></i>
+                    </div>
+                    <h5 class="fw-bold">User-Centric Design</h5>
+                    <p>Intuitive interfaces tailored for students, faculty, and administrators.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="value-card">
+                    <div class="value-icon" style="background: linear-gradient(45deg, #43e97b, #38f9d7);">
+                        <i class="bx bx-data"></i>
+                    </div>
+                    <h5 class="fw-bold">Data-Driven Excellence</h5>
+                    <p>Real-time insights to support strategic decisions and academic growth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">University Management System</h5>
+                    <p>Streamlining education through intelligent, secure, and unified digital solutions for students, faculty, and administrators worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bx bxl-facebook"></i></a>
+                        <a href="#"><i class="bx bxl-twitter"></i></a>
+                        <a href="#"><i class="bx bxl-linkedin"></i></a>
+                        <a href="#"><i class="bx bxl-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div>
+                        <a href="{{ url_for('index') }}">Home</a>
+                        <a href="{{ url_for('about') }}">About</a>
+                        <a href="{{ url_for('notices') }}">Notice</a>
+                        <a href="{{ url_for('contact') }}">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <p><i class="bx bx-edit-alt me-2"></i><a href="{{ url_for('contact') }}">Contact Form</a></p>
+                    <p><i class="bx bx-envelope me-2"></i> info@intelgic.com</p>
+                    <p><i class="bx bx-phone me-2"></i> +1 (555) 987-6543</p>
+                    <p><i class="bx bx-map me-2"></i> 5ES7-H, 5Th Floor, East Tower, Mani Casadona, Plot no -IIF/04, Action Area -IIF, Newtown, Kolkata-700160</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #444;">
+            <p class="text-center mb-0">© 2025 UMS. All Rights Reserved. | Built with by Intelgic</p>
+        </div>
+    </footer>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+
+    <!-- Scroll-Aware Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.getElementById('layout-navbar');
+            if (!navbar) return;
+
+            let lastScrollTop = 0;
+            const navbarHeight = navbar.offsetHeight;
+            navbar.classList.add('navbar-visible');
+
+            window.addEventListener('scroll', function () {
+                if (window.innerWidth <= 768) return;
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                if (scrollTop > lastScrollTop && scrollTop > navbarHeight) {
+                    navbar.classList.add('navbar-hidden');
+                    navbar.classList.remove('navbar-visible');
+                } else {
+                    navbar.classList.add('navbar-visible');
+                    navbar.classList.remove('navbar-hidden');
+                }
+
+                if (scrollTop <= 10) {
+                    navbar.classList.remove('navbar-hidden');
+                    navbar.classList.add('navbar-visible');
+                }
+                lastScrollTop = scrollTop;
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default" data-assets-path="{{ url_for('static', filename='assets/') }}" data-template="vertical-menu-template">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Student Details - {{ student.name }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/img/intelgic.webp') }}" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/css/rtl/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/vendor/fonts/boxicons.css') }}" />
+    <style>
+        .doc-preview { max-height: 200px; object-fit: contain; width: 100%; border: 1px solid #eee; border-radius: 4px; }
+        .doc-card { transition: transform 0.2s; }
+        .doc-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Sidebar -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="{{ url_for('super_admin_dashboard') }}" class="app-brand-link">
+                        <span class="app-brand-logo demo">
+                            <h4 class="mb-1 f_600 logo_text">
+                                <img width="180" src="{{ url_for('static', filename='assets/img/intelgic.webp') }}" alt="Intelgic Logo">
+                            </h4>
+                        </span>
+                    </a>
+                    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+                        <i class="bx bx-chevron-left bx-sm align-middle"></i>
+                    </a>
+                </div>
+                <div class="menu-inner-shadow"></div>
+                <ul class="menu-inner py-1">
+                    <li class="menu-item">
+                        <a href="{{ url_for('super_admin_dashboard') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bxs-dashboard"></i>
+                            <div>Dashboard</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('add_college') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-plus"></i>
+                            <div>Add College</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('colleges_list') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-list-ul"></i>
+                            <div>College List</div>
+                        </a>
+                    </li>
+                    <li class="menu-item active">
+                        <a href="{{ url_for('students_overview') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-user"></i>
+                            <div>Student Overview</div>
+                        </a>
+                    </li>
+                    <li class="menu-header small text-uppercase mt-5">
+                        <span class="menu-header-text">Account</span>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ url_for('university_logout') }}" class="menu-link">
+                            <i class="menu-icon tf-icons bx bx-power-off"></i>
+                            <div>Log Out</div>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!-- / Sidebar -->
+
+            <!-- Layout container -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme" id="layout-navbar">
+                    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+                        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                            <i class="bx bx-menu bx-sm"></i>
+                        </a>
+                    </div>
+                    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+                        <div class="navbar-nav align-items-center">
+                            <div class="nav-item d-flex align-items-center">
+                                <i class="bx bx-search fs-4 lh-0"></i>
+                                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..." />
+                            </div>
+                        </div>
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        {% if current_user.logo %}
+                                            <img src="{{ url_for('static', filename='uploads/university/logos/' + current_user.logo) }}" alt="{{ current_user.university_name }} Logo" class="w-px-40 h-auto rounded-circle" />
+                                        {% else %}
+                                            <img src="{{ url_for('static', filename='assets/img/avatars/1.png') }}" alt="Default Avatar" class="w-px-40 h-auto rounded-circle" />
+                                        {% endif %}
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        {% if current_user.logo %}
+                                                            <img src="{{ url_for('static', filename='uploads/university/logos/' + current_user.logo) }}" alt="{{ current_user.university_name }} Logo" class="w-px-40 h-auto rounded-circle" />
+                                                        {% else %}
+                                                            <img src="{{ url_for('static', filename='assets/img/avatars/1.png') }}" alt="Default Avatar" class="w-px-40 h-auto rounded-circle" />
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">{{ current_user.university_name }}</span>
+                                                    <small class="text-muted">University Admin</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ url_for('university_logout') }}">
+                                            <i class="bx bx-power-off me-2"></i>
+                                            <span class="align-middle">Log Out</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <!-- / Navbar -->
+
+                <!-- Content wrapper -->
+                <div class="content-wrapper">
+                    <div class="container-xxl flex-grow-1 container-p-y">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h4 class="fw-bold">Student Details</h4>
+                            <a href="{{ url_for('students_overview') }}" class="btn btn-outline-secondary">
+                                <i class="bx bx-arrow-back"></i> Back to Overview
+                            </a>
+                        </div>
+
+                        <div class="row">
+                            <!-- Student Info Card -->
+                            <div class="col-lg-8">
+                                <!-- General Info -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5>General Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Student Name</label>
+                                                <p class="mb-0">{{ student.name or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Father's Name</label>
+                                                <p class="mb-0">{{ student.father_name or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Mother's Name</label>
+                                                <p class="mb-0">{{ student.mother_name or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Email</label>
+                                                <p class="mb-0">{{ student.email or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Phone</label>
+                                                <p class="mb-0">{{ student.phone or 'N/A' }}</p>
+                                            </div>
+                                            <!-- ✅ UPDATED: Roll No only shown if approved -->
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Roll No</label>
+                                                <p class="mb-0">
+                                                    {% if student.status == 'approved' and student.roll_no %}
+                                                        <strong>{{ student.roll_no }}</strong>
+                                                    {% else %}
+                                                        <span class="text-muted">Not assigned</span>
+                                                    {% endif %}
+                                                </p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Date of Birth</label>
+                                                <p class="mb-0">{{ student.dob.strftime('%d-%m-%Y') if student.dob else 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Gender</label>
+                                                <p class="mb-0">{{ student.gender or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Nationality</label>
+                                                <p class="mb-0">{{ student.nationality or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Religion</label>
+                                                <p class="mb-0">{{ student.religion or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-8 mb-3">
+                                                <label class="text-muted">Address</label>
+                                                <p class="mb-0">{{ student.address or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">State</label>
+                                                <p class="mb-0">{{ student.state or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="text-muted">Pin Code</label>
+                                                <p class="mb-0">{{ student.pincode or 'N/A' }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Admission Info -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5>Admission Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="text-muted">College Name</label>
+                                                <p class="mb-0">{{ student.college_name or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="text-muted">College Code</label>
+                                                <p class="mb-0">{{ student.college_code or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="text-muted">Course Name</label>
+                                                <p class="mb-0">{{ student.course_name or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="text-muted">Entrance Exam</label>
+                                                <p class="mb-0">{{ student.entrance_exam or 'N/A' }}</p>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="text-muted">Exam Rank</label>
+                                                <p class="mb-0">{{ student.exam_rank or 'N/A' }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Education Qualification -->
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Education Qualification</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            <div class="col-12"><strong>Class 10th</strong></div>
+                                            <div class="col-md-4">Board: {{ student.class10_board or 'N/A' }}</div>
+                                            <div class="col-md-4">Roll No: {{ student.class10_roll or 'N/A' }}</div>
+                                            <div class="col-md-4">Percentage: {{ "%.2f"|format(student.class10_percentage) if student.class10_percentage else 'N/A' }}%</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12"><strong>Class 12th / Diploma</strong></div>
+                                            <div class="col-md-4">Board: {{ student.class12_board or 'N/A' }}</div>
+                                            <div class="col-md-4">Roll No: {{ student.class12_roll or 'N/A' }}</div>
+                                            <div class="col-md-4">Percentage: {{ "%.2f"|format(student.class12_percentage) if student.class12_percentage else 'N/A' }}%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Documents & Actions -->
+                            <div class="col-lg-4">
+                                <!-- Photo -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5>Student Photo</h5>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        {% if student.photo %}
+                                            <img src="{{ url_for('static', filename='uploads/student/photos/' + student.photo) }}" 
+                                                 class="img-fluid rounded-circle" 
+                                                 style="width: 150px; height: 150px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="avatar avatar-xl">
+                                                <span class="avatar-initial rounded-circle bg-label-primary">{{ student.name[0] if student.name else '?' }}</span>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Documents -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h5>Uploaded Documents</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        {% set documents = [
+                                            ('College ID Card', student.college_id_card),
+                                            ('Class 10 Marksheet', student.class10_marksheet),
+                                            ('Class 10 Admit Card', student.class10_admit_card),
+                                            ('Class 12 Marksheet', student.class12_marksheet),
+                                            ('Class 12 Admit Card', student.class12_admit_card),
+                                            ('Entrance Exam Rank Card', student.rank_card)
+                                        ] %}
+                                        
+                                        {% for label, filename in documents %}
+                                            <div class="mb-3 doc-card">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <strong>{{ label }}</strong>
+                                                    {% if filename %}
+                                                        {% set file_url = url_for('static', filename='uploads/student/docs/' + filename) %}
+                                                        <a href="{{ file_url }}" target="_blank" class="text-primary">
+                                                            <i class="bx bx-show"></i>
+                                                        </a>
+                                                    {% endif %}
+                                                </div>
+                                                {% if filename %}
+                                                    {% set file_url = url_for('static', filename='uploads/student/docs/' + filename) %}
+                                                    {% if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp')) %}
+                                                        <img src="{{ file_url }}" class="img-fluid mt-2 doc-preview rounded">
+                                                    {% elif filename.lower().endswith('.pdf') %}
+                                                        <div class="mt-2">
+                                                            <a href="{{ file_url }}" target="_blank" class="btn btn-sm btn-outline-primary w-100">
+                                                                <i class="bx bxs-file-pdf"></i> View PDF
+                                                            </a>
+                                                        </div>
+                                                    {% else %}
+                                                        <div class="mt-2 text-center">
+                                                            <i class="bx bx-file text-muted" style="font-size: 48px;"></i>
+                                                        </div>
+                                                    {% endif %}
+                                                {% else %}
+                                                    <span class="text-muted">Not uploaded</span>
+                                                {% endif %}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Approval Actions -->
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>University Action</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="mb-3">
+                                            <strong>Status:</strong>
+                                            {% if student.status == 'approved' %}
+                                                <span class="badge bg-success">Approved</span>
+                                            {% elif student.status == 'rejected' %}
+                                                <span class="badge bg-danger">Rejected</span>
+                                            {% else %}
+                                                <span class="badge bg-warning text-dark">Pending Review</span>
+                                            {% endif %}
+                                        </p>
+
+                                        {% if student.status == 'pending' %}
+                                            <form method="POST" action="{{ url_for('approve_student', student_id=student.id) }}" class="mb-2">
+                                                <button type="submit" class="btn btn-success w-100" onclick="return confirm('Approve this student?');">
+                                                    <i class="bx bx-check"></i> Approve Student
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="{{ url_for('reject_student', student_id=student.id) }}">
+                                                <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Reject this student?');">
+                                                    <i class="bx bx-x"></i> Reject Student
+                                                </button>
+                                            </form>
+                                        {% elif student.status == 'approved' %}
+                                            <div class="alert alert-success">
+                                                <i class="bx bx-check-circle"></i> Student has been approved.
+                                                {% if student.roll_no %}
+                                                    <br><strong>Roll No:</strong> {{ student.roll_no }}
+                                                {% endif %}
+                                            </div>
+                                        {% else %}
+                                            <div class="alert alert-danger">
+                                                <i class="bx bx-x-circle"></i> Student has been rejected.
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', filename='assets/vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', filename='assets/vendor/js/bootstrap.js') }}"></script>
+</body>
+</html>
